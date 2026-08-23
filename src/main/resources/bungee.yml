@@ -1,0 +1,7 @@
+name: Mango
+main: dev.flinux.mango.MangoPlugin
+version: 1.0.0
+author: flinux
+description: mango mango mango mango magno
+depends:
+  - EaglercraftXServer

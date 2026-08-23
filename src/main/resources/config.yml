@@ -1,0 +1,142 @@
+# Words to block in usernames (case-insensitive, substring match)
+blocked-words:
+  - "badword"
+
+# Usernames that are whitelisted from the blocked words filter (case-insensitive, exact match)
+# These players will not be blocked even if their username contains a blocked word
+whitelisted-usernames:
+  - "examplePlayer"
+
+# Eaglercraft client brands to block (case-insensitive)
+blocked-brands:
+  - "SomeHackedClient"
+
+# Eaglercraft client versions to block (case-insensitive)
+blocked-versions:
+  - "u99"
+
+# Client origin links to block (case-insensitive)
+blocked-origins:
+  - "https://malicious-site.example.com"
+
+# History storage settings
+storage:
+  # Options: yaml, sqlite, mysql
+  type: sqlite
+
+  # MySQL settings (only used if type is mysql)
+  mysql:
+    host: localhost
+    port: 3306
+    database: mango
+    username: root
+    password: ""
+    table-prefix: "mango_"
+
+# Anti-VPN settings (uses ipinfo.akane.network API by default)
+# Blocks players connecting from datacenters or anonymous proxies/VPNs
+antivpn:
+  # Set to false to disable Anti-VPN by default
+  enabled: false
+  # The API endpoint used for VPN detection (Must support /<ip> suffix)
+  api-url: "https://ipinfo.akane.network/"
+  # Set to true to print detailed LuckPerms group lookups to the console
+  debug: false
+  # IPs that bypass the anti-VPN check
+  whitelisted-ips: []
+  # LuckPerms groups that bypass the anti-VPN check (case-insensitive)
+  bypass-groups:
+    - "staff"
+    - "admin"
+
+# Permission required to receive staff notifications: mango.notify
+
+messages:
+  antivpn:
+    kick-message:
+      - '&c&lYour Network &f| &6&l&oMAN&e&l&oGO'
+      - ''
+      - '&fVPNs and Proxies are not allowed on this server.'
+      - '&fPlease disconnect your VPN and try again.'
+      - ''
+      - '&aFalse flag? &fOpen a ticket in the &9&lDiscord'
+      - '&9https://discord.example.com/'
+    staff-message: '&6&l&oMan&e&l&ogo &f» &a%player% &fwas blocked for using a VPN/Proxy &7(%reason%)&f.'
+
+  blocked-word:
+    kick-message:
+      - '&c&lYour Network &f| &6&l&oMAN&e&l&oGO'
+      - ''
+      - '&fYour username was flagged as inappropriate,'
+      - '&fchange it and you should be able to join'
+      - ''
+      - '&aFalse flag? &fOpen a ticket in the &9&lDiscord'
+      - '&9https://discord.example.com/'
+    staff-message: '&6&l&oMan&e&l&ogo &f» &a%player% &fwas detected as an inappropriate username and blocked from joining.'
+
+  blocked-brand:
+    kick-message:
+      - '&c&lYour Network &f| &6&l&oMAN&e&l&oGO'
+      - ''
+      - '&fYour client was flagged as unlegitimate,'
+      - '&fchange it and you should be able to join'
+      - ''
+      - '&aFalse flag? &fOpen a ticket in the &9&lDiscord'
+      - '&9https://discord.example.com/'
+    staff-message: '&6&l&oMan&e&l&ogo &f» &a%player% &ftried joining with a blocked client brand &e%brand%&f.'
+
+  blocked-version:
+    staff-message: '&6&l&oMan&e&l&ogo &f» &a%player% &ftried joining on a blocked version &e%version%&f.'
+
+  blocked-origin:
+    staff-message: '&6&l&oMan&e&l&ogo &f» &a%player% &ftried joining from a blocked link &e%link%&f.'
+
+  reload-message: '&6&l&oMan&e&l&ogo &f» &aPlugin reloaded successfully.'
+
+# Customizable command output messages (supports & color codes and %placeholders%)
+command-messages:
+  prefix: '&6&lMango&f » '
+  no-permission: '&cYou do not have permission to do that.'
+
+  # /mango list
+  list-header: '%prefix%&aOnline players by client:'
+  list-empty: '%prefix%&7No tracked players online.'
+
+  # /mango lookup
+  lookup-header: '%prefix%&aPlayer lookup for &f%player%&a:'
+  lookup-not-found: '%prefix%&cPlayer ''%player%'' is not online or not tracked.'
+
+  # /mango history
+  history-header: '%prefix%&aHistory for &f%player% &7(page %page%/%totalpages%)'
+  history-empty: '%prefix%&7No history found for &f%player%&7.'
+  history-page-invalid: '&cPage %page% does not exist. Total pages: %totalpages%'
+  history-online-now: '&7  Last login: &a(online now)'
+
+  # /mango stats
+  stats-header: '%prefix%&aServer Statistics'
+
+  # /mango search
+  search-header: '%prefix%&aSearch results for ''&f%query%&a'':'
+  search-empty: '%prefix%&7No players found matching ''&f%query%&7''.'
+
+  # /mango add & remove
+  add-success: '%prefix%&aAdded %type%: &f%value%'
+  add-already-exists: '%prefix%&cThat %type% is already blocked.'
+  remove-success: '%prefix%&aRemoved %type%: &f%value%'
+  remove-not-found: '%prefix%&cThat %type% was not found in the blocked list.'
+
+  # Page navigation (clickable)
+  page-next: '&e[Next Page →]'
+  page-prev: '&e[← Previous Page]'
+
+# -----------------------------------------------------------------
+# REST API Settings
+# Enable this to connect a web dashboard to Mango.
+# Automatically provides real-time stats and player history as JSON.
+# -----------------------------------------------------------------
+api:
+  enabled: false
+  port: 8080
+  # Provide this exact token in your HTTP requests
+  # Header: "Authorization: Bearer <your-secret-token>"
+  auth-token: "CHANGE_THIS_TO_A_SECURE_RANDOM_STRING_LIKE_8e2a39d4"
